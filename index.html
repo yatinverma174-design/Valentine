@@ -1,55 +1,95 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Be My Valentine</title>
+    <title>For Dhani ❤️</title>
     <style>
         body {
-            background: pink;
-            font-family: Arial;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
             text-align: center;
             margin-top: 100px;
+            overflow: hidden;
         }
         .card {
             background: white;
             padding: 40px;
             border-radius: 20px;
             display: inline-block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #e91e63;
+        }
+        p {
+            font-size: 18px;
+            color: #444;
         }
         button {
-            padding: 10px 20px;
+            padding: 12px 25px;
             border: none;
-            border-radius: 20px;
+            border-radius: 25px;
             margin: 10px;
             font-size: 18px;
             cursor: pointer;
         }
         .yes {
-            background: red;
+            background: #e91e63;
             color: white;
         }
         .no {
             background: gray;
             color: white;
+            position: relative;
+        }
+        .heart {
+            position: fixed;
+            color: red;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+        }
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h2>Hey ❤️</h2>
-        <h1>Will you be my Valentine?</h1>
-        <button class="yes" onclick="yes()">Yes</button>
-        <button class="no" onmouseover="moveNo(this)">No</button>
-    </div>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<div class="card">
+    <h2>Hey Dhani 💖</h2>
+    <h1>Will you be my Valentine?</h1>
+    <p>You are the best thing in my life.</p>
+    <p>– Milin</p>
+    <button class="yes" onclick="yes()">Yes 💘</button>
+    <button class="no" onmouseover="moveNo(this)">No</button>
+</div>
 
 <script>
 function yes() {
-    alert("Yay! ❤️");
+    alert("Yay! I love you, Dhani! ❤️");
 }
+
 function moveNo(btn) {
     btn.style.position = "absolute";
     btn.style.top = Math.random() * 80 + "%";
     btn.style.left = Math.random() * 80 + "%";
 }
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 500);
 </script>
+
 </body>
 </html>
