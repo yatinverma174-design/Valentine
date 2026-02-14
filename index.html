@@ -1,121 +1,91 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>For Dhani ❤️</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
 
-        .card {
-            background: white;
-            padding: 50px 40px;
-            border-radius: 25px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-            max-width: 350px;
-        }
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+    }
 
-        h2 {
-            color: #ff4d6d;
-            margin-bottom: 10px;
-        }
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 350px;
+    }
 
-        h1 {
-            font-size: 28px;
-            margin: 20px 0;
-        }
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+    }
 
-        p {
-            color: #555;
-            font-size: 18px;
-        }
+    h2 {
+        margin: 10px 0 20px;
+    }
 
-        .btn {
-            padding: 12px 28px;
-            border: none;
-            border-radius: 30px;
-            font-size: 18px;
-            margin: 10px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+    p {
+        color: #555;
+    }
 
-        .yes {
-            background: #ff4d6d;
-            color: white;
-        }
+    .btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 10px;
+    }
 
-        .no {
-            background: #ddd;
-            color: black;
-            position: relative;
-        }
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
 
-        .heart {
-            position: fixed;
-            font-size: 22px;
-            color: white;
-            animation: float 6s linear infinite;
-        }
-
-        @keyframes float {
-            from { transform: translateY(100vh); opacity: 1; }
-            to { transform: translateY(-10vh); opacity: 0; }
-        }
-    </style>
+    .no {
+        background: #ddd;
+        color: black;
+        position: absolute;
+    }
+</style>
 </head>
+
 <body>
 
-<!-- Romantic background music -->
-<audio autoplay loop>
-  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/CanonInD.wav" type="audio/wav">
-</audio>
-
 <div class="card">
-    <h2>Hey Dhani 💖</h2>
-    <h1>Will you be my Valentine?</h1>
+    <h1>Hey Dhani 💖</h1>
+    <h2>Will you be my Valentine?</h2>
     <p>You are the best thing in my life.</p>
     <p>– Milin</p>
-    <button class="btn yes" onclick="yes()">Yes 💘</button>
-    <button class="btn no" onmouseover="moveNo(this)">No</button>
+
+    <button class="btn yes" onclick="yesClicked()">Yes 💘</button>
 </div>
 
+<button class="btn no" id="noBtn">No</button>
+
 <script>
-function yes() {
-    document.body.innerHTML = `
-        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:white;font-family:sans-serif;text-align:center;">
-            <div>
-                <h1>Yay! 💖</h1>
-                <h2>I love you, Dhani!</h2>
-                <p>– Milin</p>
-            </div>
-        </div>
-    `;
-}
+    function yesClicked() {
+        alert("You made me the happiest person! ❤️");
+    }
 
-function moveNo(btn) {
-    btn.style.position = "absolute";
-    btn.style.top = Math.random() * 80 + "%";
-    btn.style.left = Math.random() * 80 + "%";
-}
+    const noBtn = document.getElementById("noBtn");
 
-// floating hearts
-setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 6000);
-}, 400);
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
 </script>
 
 </body>
